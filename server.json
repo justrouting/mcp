@@ -31,7 +31,7 @@
     {
       "registryType": "mcpb",
       "identifier": "https://github.com/justrouting/mcp/releases/download/v0.2.2/justrouting.mcpb",
-      "fileSha256": "3060dc6782cc8956d101a64820d8c251c0aff8c1876efc0811c89574e1a47baf",
+      "fileSha256": "d3317432f363c4d0e3ded9d949c8a24e096e712bae23c186352f9fa303df9aae",
       "transport": {
         "type": "stdio"
       },
