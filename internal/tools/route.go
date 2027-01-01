@@ -27,7 +27,7 @@ type RouteOutput struct {
 	Profile         Profile      `json:"profile" jsonschema:"routing profile used: \"driving\" or \"motorcycle\""`
 	Origin          RoutePoint   `json:"origin" jsonschema:"the origin as the routing engine used it: the requested coordinate plus where it snapped to the road network"`
 	Destination     RoutePoint   `json:"destination" jsonschema:"the destination as the routing engine used it: the requested coordinate plus where it snapped to the road network"`
-	Geometry        string       `json:"geometry,omitempty" jsonschema:"the route's shape as an encoded polyline (simplified overview); omitted when the engine returned none"`
+	Geometry        string       `json:"geometry,omitempty" jsonschema:"the route's shape as an encoded polyline at full resolution; omitted when the engine returned none"`
 	Exclude         []Exclude    `json:"exclude,omitempty" jsonschema:"the road classes the route avoids; omitted when none were requested"`
 	Summary         RouteSummary `json:"summary" jsonschema:"high-level description of the route"`
 }

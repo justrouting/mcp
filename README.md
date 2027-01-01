@@ -252,7 +252,7 @@ Road avoidance is a preference, not a guarantee. The routing engine avoids the s
 
 `duration_seconds` is the estimated travel duration in seconds.
 
-`geometry` is a simplified encoded polyline that can be used to render the route on a map.
+`geometry` is a full-resolution encoded polyline that can be used to render the route on a map.
 
 `summary.roads` lists the main roads used by the route.
 

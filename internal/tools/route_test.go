@@ -179,10 +179,10 @@ func TestGetRouteQueryEncoding(t *testing.T) {
 		wantExclude []Exclude
 	}{
 		{
-			name:        "defaults request steps and the polyline simplified overview",
+			name:        "defaults request steps and the full-resolution polyline overview",
 			input:       RouteInput{Origin: "103.8198,1.3521", Destination: "103.9915,1.3644"},
 			wantPath:    "/route/v1/driving/103.8198,1.3521;103.9915,1.3644",
-			wantQuery:   map[string]string{"geometries": "polyline", "overview": "simplified", "steps": "true"},
+			wantQuery:   map[string]string{"geometries": "polyline", "overview": "full", "steps": "true"},
 			wantAbsent:  []string{"exclude"},
 			wantProfile: "driving",
 		},
@@ -190,21 +190,21 @@ func TestGetRouteQueryEncoding(t *testing.T) {
 			name:        "motorcycle profile goes into the path and echoes back",
 			input:       RouteInput{Origin: "103.8198,1.3521", Destination: "103.9915,1.3644", Profile: "motorcycle"},
 			wantPath:    "/route/v1/motorcycle/103.8198,1.3521;103.9915,1.3644",
-			wantQuery:   map[string]string{"geometries": "polyline", "overview": "simplified", "steps": "true"},
+			wantQuery:   map[string]string{"geometries": "polyline", "overview": "full", "steps": "true"},
 			wantProfile: "motorcycle",
 		},
 		{
 			name:        "driving profile goes into the path",
 			input:       RouteInput{Origin: "103.8198,1.3521", Destination: "103.9915,1.3644", Profile: "driving"},
 			wantPath:    "/route/v1/driving/103.8198,1.3521;103.9915,1.3644",
-			wantQuery:   map[string]string{"geometries": "polyline", "overview": "simplified", "steps": "true"},
+			wantQuery:   map[string]string{"geometries": "polyline", "overview": "full", "steps": "true"},
 			wantProfile: "driving",
 		},
 		{
 			name:        "excluded classes are sent comma-joined and echoed",
 			input:       RouteInput{Origin: "103.8198,1.3521", Destination: "103.9915,1.3644", Exclude: []Exclude{"toll", "motorway"}},
 			wantPath:    "/route/v1/driving/103.8198,1.3521;103.9915,1.3644",
-			wantQuery:   map[string]string{"geometries": "polyline", "overview": "simplified", "steps": "true", "exclude": "toll,motorway"},
+			wantQuery:   map[string]string{"geometries": "polyline", "overview": "full", "steps": "true", "exclude": "toll,motorway"},
 			wantProfile: "driving",
 			wantExclude: []Exclude{"toll", "motorway"},
 		},
