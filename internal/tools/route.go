@@ -142,10 +142,11 @@ func getRoute(
 			// enter the tool output, so the MCP response shape is
 			// unchanged.
 			Steps: true,
-			// Explicitly request the compact polyline overview so the
-			// response stays small and deterministic for LLM context.
+			// Request the full-resolution polyline: every shape point is
+			// included, so the geometry is exact but larger than a
+			// simplified overview.
 			Geometries: "polyline",
-			Overview:   "simplified",
+			Overview:   "full",
 		},
 	)
 	if err != nil {
